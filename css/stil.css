@@ -1,0 +1,266 @@
+:root {
+  --yazi: #222;
+  --soluk: #6b6b6b;
+  --cizgi: #e4e4e4;
+  --secili: #2563a8;
+  --en-iyi: #2e7d4f;
+  --serit: #d32323;
+  --boy: min(420px, 84vw); /* tahtanın kenar uzunluğu */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--yazi);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2 { font-family: Georgia, serif; font-weight: normal; }
+h1 { margin: 0 0 16px; font-size: 28px; }
+h2 { margin: 24px 0 4px; font-size: 20px; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.oyun-bolumu {
+  align-self: start;
+  text-align: center;
+  padding-top: 8px;
+}
+
+.agac-bolumu { border-left: 1px solid var(--cizgi); padding-left: 32px; }
+
+@media (min-width: 901px) and (min-height: 700px) {
+  .oyun-bolumu { position: sticky; top: 0; }
+}
+
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .agac-bolumu { border-left: 0; padding-left: 0; border-top: 1px solid var(--cizgi); }
+}
+
+.secenekler {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+select, button {
+  font: inherit;
+  padding: 5px 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* ---------- 3D tahta ---------- */
+
+.sahne {
+  perspective: 1300px;
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 0;
+}
+
+.tahta {
+  position: relative;
+  width: var(--boy);
+  height: var(--boy);
+  transform-style: preserve-3d;
+  transform: rotateX(38deg);
+}
+
+/* Kalınlık: üst üste dizilmiş ince katmanlar */
+.katman {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  /* alttan üste doğru açılan kenar rengi, soldan gelen ışık */
+  background:
+    linear-gradient(100deg, rgba(255, 220, 170, 0.18), rgba(0, 0, 0, 0.28)),
+    color-mix(in srgb, #9a6232 var(--isik), #4e2c12);
+  pointer-events: none;
+}
+
+.katman.golge {
+  box-shadow:
+    8px 14px 14px rgba(60, 35, 10, 0.35),
+    18px 34px 55px rgba(60, 35, 10, 0.3);
+}
+
+.yuzey {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  gap: 8px;
+  padding: 20px;
+  border-radius: 18px;
+  /* ahşap damarı: resim dosyası yok, SVG gürültüsü */
+  box-shadow:
+    inset 2px 3px 2px rgba(255, 236, 204, 0.75),
+    inset -3px -4px 6px rgba(60, 30, 5, 0.5);
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255, 244, 220, 0.42), transparent 55%),
+    linear-gradient(145deg, transparent 45%, rgba(60, 28, 0, 0.3)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.12' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.18 0 0 0 0 0.05 1.6 0 0 0 -0.45'/%3E%3C/filter%3E%3Crect width='420' height='420' filter='url(%23a)'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #d9a066, #b9783f);
+  transform: translateZ(22px);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.kare {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(60, 30, 5, 0.32), rgba(90, 50, 15, 0.08) 60%, rgba(255, 225, 180, 0.14));
+  box-shadow:
+    inset 3px 5px 9px rgba(45, 20, 0, 0.6),
+    inset -2px -2px 4px rgba(255, 230, 190, 0.35),
+    0 1px 1px rgba(255, 232, 195, 0.65);
+  transform: translateZ(1px); /* yüzeyle aynı düzlemde olursa tıklamaların bir kısmı kaybolur */
+  transform-style: preserve-3d;
+  pointer-events: auto;
+}
+
+.kare:enabled:hover { background: rgba(255, 238, 205, 0.38); }
+.kare:disabled { cursor: default; }
+.kare:focus-visible { outline: 3px solid var(--secili); }
+
+/* ---------- domino benzeri taşlar ---------- */
+
+.tas {
+  position: absolute;
+  inset: 10%;
+  transform-style: preserve-3d;
+  transform: translateZ(1px);
+  pointer-events: none;
+}
+
+.tas.yeni { animation: dus 0.3s ease-in; }
+
+/* taşın tahtaya düşen gölgesi */
+.tas-golge {
+  position: absolute;
+  inset: 11%;
+  border-radius: 16%;
+  box-shadow: 5px 8px 9px rgba(35, 14, 0, 0.6), 10px 16px 20px rgba(35, 14, 0, 0.3);
+  transform: translateZ(0.5px);
+  pointer-events: none;
+  animation: golgelen 0.3s ease-in;
+}
+
+@keyframes golgelen {
+  from { opacity: 0; scale: 1.25; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes dus {
+  from { transform: translateZ(140px); }
+  to   { transform: translateZ(1px); }
+}
+
+.tas i {
+  position: absolute;
+  inset: 0;
+  border-radius: 16%;
+  background:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.22)),
+    color-mix(in srgb, var(--yan-ust) var(--isik), var(--yan-alt));
+}
+
+.tas svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16%;
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+/* X: fildişi taş, siyah işaret */
+.tas.X { --yan-ust: #ddd1b1; --yan-alt: #94865f; }
+.tas.X svg {
+  background:
+    radial-gradient(circle at 28% 20%, #fff, transparent 55%),
+    linear-gradient(145deg, #fffbee, #ded2b0);
+  stroke: #1d1b19;
+  box-shadow: inset 2px 3px 3px #fff, inset -3px -4px 6px rgba(120, 100, 55, 0.45);
+}
+
+/* O: siyah taş, fildişi işaret */
+.tas.O { --yan-ust: #2f2b27; --yan-alt: #050404; }
+.tas.O svg {
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.28), transparent 55%),
+    linear-gradient(145deg, #46413b, #141211);
+  stroke: #f6f0dc;
+  box-shadow: inset 2px 3px 3px rgba(255, 255, 255, 0.28), inset -3px -4px 6px rgba(0, 0, 0, 0.7);
+}
+
+/* işaret taşa oyulmuş gibi dursun */
+.tas svg path, .tas svg circle { filter: drop-shadow(0 -1.5px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 1.5px 0 rgba(255, 255, 255, 0.45)); }
+
+/* ---------- kazanan şeridi ve sonuç ---------- */
+
+.serit {
+  position: absolute;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 6px;
+  background: linear-gradient(#ff7a68, var(--serit) 45%, #8c0f0f);
+  box-shadow: 3px 8px 10px rgba(60, 0, 0, 0.45);
+  transform-origin: left center;
+  pointer-events: none;
+  animation: ciz 0.4s ease-out;
+}
+
+@keyframes ciz {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.durum { min-height: 40px; margin: 28px 0 0; font-size: 18px; color: var(--soluk); }
+.durum.sonuc { font: 30px Georgia, serif; color: var(--yazi); }
+
+/* ---------- ağaçlar ---------- */
+
+.aciklama { margin: 0; font-size: 14px; line-height: 1.5; color: var(--soluk); }
+.sayi { font: 14px "Segoe UI", sans-serif; color: var(--soluk); }
+.agac { font-size: 14px; color: var(--soluk); }
+.agac svg { display: block; width: 100%; max-width: 560px; height: auto; }
+
+.agac .basamak { font-size: 11px; fill: var(--soluk); }
+.agac .dal { stroke: #c4c4c4; fill: none; }
+.agac .zemin { fill: #fff; stroke: #bdbdbd; }
+.agac .izgara { stroke: #dcdcdc; fill: none; }
+.agac .isaret { font: bold 12px "Segoe UI", sans-serif; fill: var(--yazi); text-anchor: middle; }
+.agac .isaret.son { fill: var(--secili); }
+.agac .deger { font-size: 12px; fill: var(--yazi); text-anchor: middle; }
+
+.agac .dugum.tiklanir { cursor: pointer; }
+.agac .dugum.tiklanir:hover .zemin { fill: #eef4fb; }
+.agac .dugum.en-iyi .zemin { stroke: var(--en-iyi); stroke-width: 3; }
+.agac .dugum.secili .zemin { fill: #e3eefa; }
+.agac .dugum.budandi { opacity: 0.35; }
+.agac .dugum.budandi .zemin { stroke-dasharray: 3 3; }
+.agac .dal.budandi { stroke-dasharray: 3 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tas.yeni, .tas-golge, .serit { animation: none; }
+}

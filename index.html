@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yenilmeyen XOX</title>
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <main>
+    <section class="oyun-bolumu">
+      <h1>Yenilmeyen XOX</h1>
+
+      <div class="secenekler">
+        <label>Zorluk
+          <select id="zorluk">
+            <option value="yenilmez">Yenilmez</option>
+            <option value="kolay">Kolay</option>
+          </select>
+        </label>
+        <label>İlk hamle
+          <select id="ilk">
+            <option value="insan">Ben</option>
+            <option value="bilgisayar">Bilgisayar</option>
+          </select>
+        </label>
+        <button id="yeni" type="button">Yeni oyun</button>
+      </div>
+
+      <div class="sahne">
+        <div class="tahta" id="tahta"></div>
+      </div>
+
+      <p class="durum" id="durum" aria-live="polite"></p>
+    </section>
+
+    <section class="agac-bolumu">
+      <p class="aciklama">
+        Ağaç, bilgisayarın son hamlesini nasıl seçtiğini gösterir. Bir tahtaya tıklayınca altındaki
+        hamleler açılır. <b>+</b> bilgisayar kazanır, <b>0</b> berabere, <b>−</b> sen kazanırsın.
+      </p>
+
+      <h2>Minimax <span class="sayi" id="sayi-minimax"></span></h2>
+      <div class="agac" id="agac-minimax"></div>
+
+      <h2>Alfa-beta budama <span class="sayi" id="sayi-alfabeta"></span></h2>
+      <div class="agac" id="agac-alfabeta"></div>
+    </section>
+  </main>
+
+  <script src="js/ayarlar.js"></script>
+  <script src="js/oyun.js"></script>
+  <script src="js/yapayzeka.js"></script>
+  <script src="js/tahta.js"></script>
+  <script src="js/agac.js"></script>
+  <script src="js/ana.js"></script>
+</body>
+</html>
