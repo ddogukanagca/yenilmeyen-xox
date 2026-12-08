@@ -3,6 +3,8 @@
 Tarayıcıda bilgisayara karşı oynanan 3D görünümlü XOX. Yanında bilgisayarın hamlesini nasıl
 seçtiğini gösteren **minimax** ve **alfa-beta budama** ağaçları var.
 
+**Canlı demo:** https://ddogukanagca.github.io/yenilmeyen-xox/
+
 ## Çalıştırma
 
 `index.html` dosyasına çift tıklamak yeterli. Kurulum gerekmez.
