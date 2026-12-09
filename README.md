@@ -5,6 +5,8 @@ seçtiğini gösteren **minimax** ve **alfa-beta budama** ağaçları var.
 
 **Canlı demo:** https://ddogukanagca.github.io/yenilmeyen-xox/
 
+![Yenilmeyen XOX: solda 3D tahta, sağda minimax ve alfa-beta ağaçları](gorseller/ekran.png)
+
 ## Çalıştırma
 
 `index.html` dosyasına çift tıklamak yeterli. Kurulum gerekmez.
