@@ -1,0 +1,30 @@
+/* Mürekkep teması: yalnız sayfa. Tahta, taşlar ve şerit orijinal stil.css'te kalır. */
+:root {
+  --zemin: #1C1E26;
+  --kart: #252833;
+  --yazi: #E6E7EE;
+  --soluk: #9EA2B3;
+  --cizgi: #2E3242;
+  --secili: #9D93D9;
+  --en-iyi: #8EC5B2;
+}
+
+body { background: var(--zemin); color: var(--yazi); font-family: "Lexend", system-ui, sans-serif; }
+h1, h2 { font-family: "Lexend", sans-serif; font-weight: 600; }
+h1 { display: flex; align-items: center; justify-content: center; gap: 14px; }
+
+select, button { background: var(--kart); color: var(--yazi); border: 1px solid #3A3E4D; border-radius: 8px; }
+#yeni { background: var(--secili); color: var(--zemin); border-color: var(--secili); font-weight: 600; }
+
+.durum.sonuc { font: 600 28px "Lexend", sans-serif; color: var(--yazi); }
+
+/* ağaçlar */
+.agac-bolumu { border-left-color: var(--cizgi); }
+.sayi { font-family: "Lexend", sans-serif; }
+.agac .dal { stroke: #3A3E4D; }
+.agac .zemin { fill: var(--kart); stroke: #4A4F63; }
+.agac .izgara { stroke: #3A3E4D; }
+.agac .isaret { font-family: "Lexend", sans-serif; fill: var(--yazi); }
+.agac .deger { fill: var(--yazi); }
+.agac .dugum.tiklanir:hover .zemin { fill: #2E3242; }
+.agac .dugum.secili .zemin { fill: #343A52; }
